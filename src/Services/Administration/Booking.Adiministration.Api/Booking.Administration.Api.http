@@ -1,0 +1,6 @@
+@Booking.Adiministration.Api_HostAddress = http://localhost:5138
+
+GET {{Booking.Adiministration.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Commands/">
+    <File Path="Migration.md" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Booking.BuildingBlocks/Booking.BuildingBlocks.csproj" />
+  </Folder>
+  <Folder Name="/src/Hub/">
+    <Project Path="src/Hub/Booking.AppHost/Booking.AppHost.csproj" />
+    <Project Path="src/Hub/Booking.ServiceDefaults/Booking.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Administration/">
+    <Project Path="src/Services/Administration/Booking.Adiministration.Api/Booking.Administration.Api.csproj" Id="8b489692-2734-4c98-adcf-9e4146d4034e" />
+  </Folder>
+  <Folder Name="/src/Services/BookingApp/" />
+  <Folder Name="/src/Services/BookingApp/RoomService/">
+    <Project Path="src/Services/BookingApp/RoomService/Booking.RoomService.Api/Booking.RoomService.Api.csproj" Id="1651d6fa-b752-460b-90c9-9efe77074493" />
+    <Project Path="src/Services/BookingApp/RoomService/Booking.RoomService.Application/Booking.RoomService.Application.csproj" Id="6a774b79-e7ef-477d-ac92-d4d8a16e74b1" />
+    <Project Path="src/Services/BookingApp/RoomService/Booking.RoomService.Domain/Booking.RoomService.Domain.csproj" Id="aa9b941a-787c-4d9b-8c9f-1a98262bb7ac" />
+    <Project Path="src/Services/BookingApp/RoomService/BookingRoomService.Infrastructure/BookingRoomService.Infrastructure.csproj" Id="1dfc8b34-bfe5-4ef3-a1e7-ad2f610ebfc5" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
