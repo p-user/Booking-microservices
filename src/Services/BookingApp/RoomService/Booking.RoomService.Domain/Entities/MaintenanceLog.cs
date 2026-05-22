@@ -14,7 +14,6 @@ namespace Booking.RoomService.Domain.Entities
         public DateTime ScheduledAt { get; private set; }
         public DateTime? StartedAt { get; private set; }
         public DateTime? CompletedAt { get; private set; }
-        public DateTime CreatedAt { get; private set; }
 
         private MaintenanceLog() { }
 
@@ -24,28 +23,75 @@ namespace Booking.RoomService.Domain.Entities
             RoomId = roomId;
             Type = type;
             ScheduledAt = scheduledAt;
-            AssignedStaffId = assignedStaffId;
             Notes = notes;
             Status = MaintenanceStatus.Scheduled;
+            if (assignedStaffId.HasValue)
+            {
+                AssignedStaffId = assignedStaffId;
+            }
         }
 
-        public void Start()
-        {
-            if (Status != MaintenanceStatus.Scheduled)
-                throw new InvalidOperationException("Only scheduled tasks can be started.");
-            Status = MaintenanceStatus.InProgress;
-            StartedAt = DateTime.UtcNow;
-        }
-
-        public void Complete(string notes = null)
-        {
-            if (Status != MaintenanceStatus.InProgress)
-                throw new InvalidOperationException("Only in-progress tasks can be completed.");
-            Status = MaintenanceStatus.Completed;
-            CompletedAt = DateTime.UtcNow;
-            if (notes != null) Notes = notes;
-        }
+             
 
         public void AssignStaff(Guid staffId) => AssignedStaffId = staffId;
+
+        public static MaintenanceLog ScheduleCleaning(Guid roomId, DateTime scheduledAt, Guid? assignedStaffId = null, string notes = null)
+        {
+            var maintananceLog = new MaintenanceLog(roomId, MaintenanceType.Cleaning, scheduledAt, assignedStaffId, notes);
+            return maintananceLog;
+        }
+
+
+        public static MaintenanceLog ScheduleRepair(Guid roomId, DateTime scheduledAt, Guid? assignedStaffId = null, string notes = null)
+        {
+            var maintananceLog = new MaintenanceLog(roomId, MaintenanceType.Repair, scheduledAt, assignedStaffId, notes);
+            return maintananceLog;
+        }
+
+
+        public static MaintenanceLog ScheduleDeepCleaning(Guid roomId, DateTime scheduledAt, Guid? assignedStaffId = null, string notes = null)
+        {
+            var maintananceLog = new MaintenanceLog(roomId, MaintenanceType.DeepCleaning, scheduledAt, assignedStaffId, notes);
+            return maintananceLog;
+        }
+
+
+        public static MaintenanceLog ScheduleInspection(Guid roomId, DateTime scheduledAt, Guid? assignedStaffId = null, string notes = null)
+        {
+            var maintananceLog = new MaintenanceLog(roomId, MaintenanceType.Inspection, scheduledAt, assignedStaffId, notes);
+            return maintananceLog;
+        }
+
+
+        public MaintenanceLog UpdateMaintenaceStatus(MaintenanceLog log,MaintenanceStatus status, string notes = null)
+        {
+           
+            switch (status) 
+            { 
+                case MaintenanceStatus.Scheduled when log.Status == MaintenanceStatus.Scheduled:
+                    throw new InvalidOperationException("Already in this status!");
+                case MaintenanceStatus.InProgress when log.Status == MaintenanceStatus.Scheduled:
+                    log.Status = status;
+                    log.StartedAt = DateTime.UtcNow;    
+                    log.Notes = notes;
+                    break;
+                case MaintenanceStatus.Completed when log.Status == MaintenanceStatus.InProgress:
+                    log.Status = status;
+                    log.CompletedAt = DateTime.UtcNow;
+                    log.Notes = notes;
+                    break;
+                case MaintenanceStatus.Scheduled when log.Status == MaintenanceStatus.InProgress:
+                    throw new InvalidOperationException("Cannot update from in progress to scheduled again!");
+                case MaintenanceStatus.Scheduled when log.Status == MaintenanceStatus.Completed:
+                    throw new InvalidOperationException("Cannot update from in progress to scheduled again after being completed!");
+                default:
+                    throw new InvalidOperationException("Invalid maintenance status.");
+            }
+
+            return log;
+        }
+
+
+
     }
 }

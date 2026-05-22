@@ -2,9 +2,9 @@
 {
     public interface IEntity
     {
-        DateTime CreatedAt { get; init; }
-        DateTime LastUpdatedAt { get; init; }
-        string CreatedBy { get; init; }
+        DateTime CreatedAt { get; set; }
+        DateTime LastUpdatedAt { get; set; }
+        string CreatedBy { get; set; }
         string LastUpdatedBy { get; set; }
     }
 

@@ -8,4 +8,11 @@
     <UserSecretsId>821cb789-6a62-40e1-9cba-e742b7885346</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Booking.BuildingBlocks\Booking.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Gateways\Booking.Yarp\Booking.Yarp.csproj" />
+    <ProjectReference Include="..\..\Services\Administration\Booking.Adiministration.Api\Booking.Administration.Api.csproj" />
+    <ProjectReference Include="..\..\Services\BookingApp\RoomService\Booking.RoomService.Api\Booking.RoomService.Api.csproj" />
+  </ItemGroup>
+
 </Project>

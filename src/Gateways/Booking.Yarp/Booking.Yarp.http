@@ -1,0 +1,6 @@
+@Booking.Yarp_HostAddress = http://localhost:5096
+
+GET {{Booking.Yarp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

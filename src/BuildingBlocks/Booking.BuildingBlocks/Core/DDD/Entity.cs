@@ -2,9 +2,9 @@
 {
     public abstract class Entity : IEntity
     {
-        public DateTime CreatedAt { get ; init ; }
-        public DateTime LastUpdatedAt { get ; init ; }
-        public string CreatedBy { get ; init; }
+        public DateTime CreatedAt { get ; set ; }
+        public DateTime LastUpdatedAt { get ; set ; }
+        public string CreatedBy { get ; set ; }
         public string LastUpdatedBy { get; set; }
     }
 

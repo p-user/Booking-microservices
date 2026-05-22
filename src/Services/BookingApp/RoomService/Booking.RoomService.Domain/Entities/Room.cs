@@ -103,12 +103,17 @@ namespace Booking.RoomService.Domain.Entities
 
         public void UpdatePrice(decimal newPrice)
         {
+            if (newPrice < 0)
+            {
+                throw new ArgumentException("Base price cannot be negative.");
+            }
             BasePrice = newPrice;
         }
 
 
         public void UpdateAmenities(RoomAmenities amenities)
         {
+
             Amenities = amenities;
             
         }
@@ -117,6 +122,39 @@ namespace Booking.RoomService.Domain.Entities
         {
             Active = false;
             //AddDomainEvent(new RoomDeactivatedEvent(Id, Number));
+        }
+
+
+        public void Update(string number, int floor,RoomType type, int capacity,  decimal basePrice, RoomAmenities amenities)
+        {
+            if (!Active)
+                throw new InvalidOperationException("Cannot update an inactive room.");
+
+            if (Status == RoomStatus.Occupied)
+                throw new InvalidOperationException("Cannot update a room while it is occupied.");
+
+            if (string.IsNullOrWhiteSpace(number))
+                throw new ArgumentException("Room number is required.");
+
+            if (capacity <= 0)
+                throw new ArgumentException("Capacity must be at least 1.");
+            
+            if (Number != number)
+                Number = number;
+
+            Floor = floor;
+            Type = type;
+            Capacity = capacity;
+           
+            if(BasePrice != basePrice)
+            {
+                UpdatePrice(basePrice);
+            }   
+
+            if(Amenities != amenities)
+            {
+                UpdateAmenities(amenities);
+            }
         }
     }
 }

@@ -7,7 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Booking.BuildingBlocks\Booking.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\..\Hub\Booking.ServiceDefaults\Booking.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
