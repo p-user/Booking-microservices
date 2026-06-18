@@ -5,6 +5,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="src/BuildingBlocks/Booking.BuildingBlocks/Booking.BuildingBlocks.csproj" />
+    <Project Path="src/BuildingBlocks/Booking.MultiTenancy/Booking.MultiTenancy.csproj" Id="f57d9ffb-6217-484e-8150-b4f1d3d30fa0" />
   </Folder>
   <Folder Name="/src/Gateways/">
     <Project Path="src/Gateways/Booking.Yarp/Booking.Yarp.csproj" Id="46bec353-bf4a-420b-958e-fd17c3ccb9f9" />

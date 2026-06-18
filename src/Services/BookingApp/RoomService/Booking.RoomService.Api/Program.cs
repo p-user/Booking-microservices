@@ -2,7 +2,7 @@
 
 using Booking.BuildingBlocks.Mapster;
 using Booking.BuildingBlocks.OpenApi;
-using Scalar.AspNetCore;
+using Booking.MultiTenancy.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,12 +22,17 @@ builder.Services.AddServiceOpenApi(
     gatewayPrefix: "/api/rooms" // Important: matches the YARP config for this service
 );
 
+
+
+
+
 var currentAssembly = System.Reflection.Assembly.GetExecutingAssembly();
 builder.Services.AddMapster(currentAssembly);
 
 var app = builder.Build();
 
 app.MapDefaultEndpoints();
+app.UseMultiTenancy();
 
 app.UseMigration<RoomServiceDbContext>();
 app.UseHttpsRedirection();
@@ -37,6 +42,7 @@ app.UseHttpsRedirection();
 
 app.MapControllers();
 app.MapServiceOpenApi();
+
 
 
 app.Run();

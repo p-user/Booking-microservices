@@ -13,7 +13,7 @@ builder.Services.AddServiceOpenApi(
     title: "Administration Service",
     version: "v1",
     description: "Manage hotel administration",
-    gatewayPrefix: "/administration" // Important: matches the YARP config for this service
+    gatewayPrefix: "/api/administration" // Important: matches the YARP config for this service
 );
 
 

@@ -19,6 +19,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\..\..\BuildingBlocks\Booking.BuildingBlocks\Booking.BuildingBlocks.csproj" />
+	  <ProjectReference Include="..\..\..\..\BuildingBlocks\Booking.MultiTenancy\Booking.MultiTenancy.csproj" />
 	  <ProjectReference Include="..\..\..\..\Hub\Booking.ServiceDefaults\Booking.ServiceDefaults.csproj" />
 	  <ProjectReference Include="..\Booking.RoomService.Application\Booking.RoomService.Application.csproj" />
 	  <ProjectReference Include="..\Booking.RoomService.Domain\Booking.RoomService.Domain.csproj" />

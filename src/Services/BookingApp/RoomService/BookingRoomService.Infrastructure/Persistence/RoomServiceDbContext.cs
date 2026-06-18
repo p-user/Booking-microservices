@@ -1,12 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Booking.BuildingBlocks.Core.Data;
+using Booking.MultiTenancy.Core;
+using Booking.MultiTenancy.EFCore;
 using Booking.RoomService.Domain.Entities;
-using Booking.BuildingBlocks.Core.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookingRoomService.Infrastructure.Persistence
 {
     public class RoomServiceDbContext : DbContext, IDbContext
     {
-        public RoomServiceDbContext(DbContextOptions<RoomServiceDbContext> options) : base(options)
+        private readonly ITenantContext _tenantContext;
+
+        public RoomServiceDbContext(DbContextOptions<RoomServiceDbContext> options, ITenantContext tenantContext) : base(options) { _tenantContext = tenantContext; }
         {
           
         }
@@ -15,7 +19,7 @@ namespace BookingRoomService.Infrastructure.Persistence
 
         public DbSet<Room> Rooms => Set<Room>();
         public DbSet<MaintenanceLog> MaintenanceLogs => Set<MaintenanceLog>();
-        
+
 
 
 
@@ -38,6 +42,7 @@ namespace BookingRoomService.Infrastructure.Persistence
                 });
             });
             base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyTenantFilters(_tenantContext);
             modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
         }
     }

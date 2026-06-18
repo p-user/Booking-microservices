@@ -12,11 +12,19 @@ namespace Booking.BuildingBlocks.OpenApi
             app.MapScalarApiReference(options =>
             {
                 options.Title = "Booking Solutions — API Reference";
-                options.Theme = ScalarTheme.DeepSpace;
-                options.DefaultHttpClient = new(ScalarTarget.CSharp, ScalarClient.HttpClient);
+                options.Theme = ScalarTheme.Solarized;
+                options.Layout = ScalarLayout.Modern;
+
+                options.WithDefaultHttpClient(ScalarTarget.Shell, ScalarClient.Curl)
+                  .AddPreferredSecuritySchemes("Bearer");
 
                 foreach (var doc in documents)
-                    options.AddDocument(doc.Name, doc.SpecUrl);
+                {
+                    options.AddDocument(
+                        documentName: doc.Name,
+                        routePattern: doc.SpecUrl);
+                }
+
             });
 
             return app;
@@ -26,5 +34,5 @@ namespace Booking.BuildingBlocks.OpenApi
     }
 
 
-        
+
 }

@@ -6,6 +6,7 @@ var roomsApi = builder.AddProject<Projects.Booking_RoomService_Api>("rooms-servi
 var administrationApi = builder.AddProject<Projects.Booking_Administration_Api>("administration-service");
 
 builder.AddProject<Projects.Booking_Yarp>("gateway")
+    .WithExternalHttpEndpoints()
     .WithReference(roomsApi)
     .WithReference(administrationApi);
 

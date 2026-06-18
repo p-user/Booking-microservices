@@ -9,6 +9,7 @@
   
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\Booking.BuildingBlocks\Booking.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\..\..\BuildingBlocks\Booking.MultiTenancy\Booking.MultiTenancy.csproj" />
     <ProjectReference Include="..\Booking.RoomService.Domain\Booking.RoomService.Domain.csproj" />
   </ItemGroup>
 
